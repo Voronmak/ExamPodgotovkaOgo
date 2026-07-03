@@ -1,0 +1,58 @@
+﻿<Window x:Class="экзамен.Glavnoe"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:экзамен"
+        mc:Ignorable="d"
+        Title="Glavnoe" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="6*"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <DataGrid Margin="5" Name="dt" SelectionChanged="dt_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Id" Binding="{Binding Id}"/>
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}"/>
+                <DataGridTextColumn Header="Cash" Binding="{Binding Cash}"/>
+                <DataGridTextColumn Header="HireDate" Binding="{Binding HireDate}"/>
+                <DataGridTextColumn Header="PositionId" Binding="{Binding PositionId}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="0" Grid.Column="1">
+            <Label Content="Name" Margin="5"/>
+            <TextBox Name="NameTextBox" Margin="5"/>
+
+            <Label Content="Cash" Margin="5"/>
+            <TextBox Name="CashTextBox" Margin="5"/>
+
+            <Label Content="HireDate" Margin="5"/>
+            <DatePicker Name="HireDatePicker" Margin="5"/>
+
+            <Label Content="PositionId" Margin="5"/>
+            <TextBox Name="PositionIdTextBox" Margin="5"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal">
+            <Button Content="Add" Name="Add" Margin="5" Click="Add_Click" Width="51" Height="40"/>
+            
+            <Button Content="Delete" Name="Delete" Margin="5" Click="Delete_Click"  Width="51" Height="40"/>
+            
+            <Button Content="Edit" Name="Edit" Margin="5" Click="Edit_Click"  Width="51" Height="40"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Grid.Column="0">
+            <TextBox Name="FiltrTextBox" Margin="5"/>
+
+            <Button Name="Filtr" Content="Filtr" Margin="5" Click="Filtr_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
